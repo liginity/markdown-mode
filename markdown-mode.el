@@ -110,6 +110,10 @@ Any changes to the output buffer made by this hook will be saved.")
   :group 'text
   :link '(url-link "https://jblevins.org/projects/markdown-mode/"))
 
+(defcustom markdown-hide-heading-markup nil
+  "Hide heading markers (#, ##, ###)."
+  :type 'boolean)
+
 (defcustom markdown-command (let ((command (cl-loop for cmd in '("markdown" "pandoc" "markdown_py" "cmark" "cmark-gfm")
                                                     when (executable-find cmd)
                                                     return (file-name-nondirectory it))))
@@ -3596,7 +3600,8 @@ SEQ may be an atom or a sequence."
            (left-markup-props
             `(face markdown-header-delimiter-face
                    ,@(cond
-                      (markdown-hide-markup
+                      ((and markdown-hide-markup
+                            markdown-hide-heading-markup)
                        `(display ""))
                       (markdown-marginalize-headers
                        `(display ((margin left-margin)
