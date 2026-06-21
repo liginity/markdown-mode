@@ -114,6 +114,10 @@ Any changes to the output buffer made by this hook will be saved.")
   "Hide heading markers (#, ##, ###)."
   :type 'boolean)
 
+(defcustom personal-markdown-rendor-list-items nil
+  "Rendor list items with unicode symbols."
+  :type 'boolean)
+
 (defcustom markdown-command (let ((command (cl-loop for cmd in '("markdown" "pandoc" "markdown_py" "cmark" "cmark-gfm")
                                                     when (executable-find cmd)
                                                     return (file-name-nondirectory it))))
@@ -3675,7 +3679,8 @@ SEQ may be an atom or a sequence."
                           markdown-list-item-bullets)))
         (add-text-properties
          (match-beginning 2) (match-end 2) '(face markdown-list-face))
-        (when markdown-hide-markup
+        (when (or markdown-hide-markup
+                  personal-markdown-rendor-list-items)
           (cond
            ;; Unordered lists
            ((string-match-p "[\\*\\+-]" (match-string 2))
